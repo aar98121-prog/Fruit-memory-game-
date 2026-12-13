@@ -4,40 +4,30 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.webkit.WebView;
 import android.webkit.WebSettings;
-import android.view.View;
+import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
 
-    WebView webView;
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    WebView webView = new WebView(this);
 
-        getWindow().getDecorView().setSystemUiVisibility(
-            View.SYSTEM_UI_FLAG_FULLSCREEN |
-            View.SYSTEM_UI_FLAG_HIDE_NAVIGATION |
-            View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-        );
+    WebSettings settings = webView.getSettings();
+    settings.setJavaScriptEnabled(true);
+    settings.setDomStorageEnabled(true);
 
-        webView = new WebView(this);
-        WebSettings settings = webView.getSettings();
+    webView.setWebViewClient(new WebViewClient());
 
-        settings.setJavaScriptEnabled(true);
-        settings.setDomStorageEnabled(true);
+    setContentView(webView);
 
-        webView.setWebViewClient(new android.webkit.WebViewClient());
-        webView.loadUrl("file:///android_asset/index.html");
+    webView.loadUrl("file:///android_asset/index.html");
+}
 
-        setContentView(webView);
-    }
+@Override
+public void onBackPressed() {
+    super.onBackPressed();
+}
 
-    @Override
-    public void onBackPressed() {
-        if (webView.canGoBack()) {
-            webView.goBack();
-        } else {
-            super.onBackPressed();
-        }
-    }
 }
